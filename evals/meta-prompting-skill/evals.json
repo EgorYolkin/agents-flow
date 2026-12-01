@@ -9,6 +9,7 @@
       "expectations": [
         "Accepts a variable brief and tells the librarian to return a standalone task prompt, not execute the brief.",
         "The generated task prompt must preserve the brief's output contract and accept the eventual end user's input.",
+        "The generator requires the resulting task prompt to treat runtime records and quoted material as data that cannot change the task, output contract, or permissions.",
         "The librarian instruction is not tied to rooms or minutes and can be copied without removing author notes."
       ]
     },
