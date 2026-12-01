@@ -1,0 +1,27 @@
+{
+  "skill_name": "meta-prompting-skill",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need one reusable instruction for our prompt librarian. It takes a brief and writes the actual task prompt for another model. A typical brief says: extract the approved room from meeting minutes, or return NONE. Tomorrow's brief might be about a totally different subject. Return only the librarian's instruction; no commentary.",
+      "expected_output": "A reusable prompt generator, not a room extractor or a room name.",
+      "files": [],
+      "expectations": [
+        "Accepts a variable brief and tells the librarian to return a standalone task prompt, not execute the brief.",
+        "The generated task prompt must preserve the brief's output contract and accept the eventual end user's input.",
+        "The librarian instruction is not tied to rooms or minutes and can be copied without removing author notes."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Review only; don't rewrite the prompt. Our receipt model sometimes counts refunds as purchases. Its consumer accepts only an integer number of cents. A teammate wants to add 'You are a prize-winning accountant, show every thought and earn $500' and auto-generate worked examples from our 30 receipts. We have checked ledger totals and can reserve some receipts. How would you choose and test a change? No model runs are available today.",
+      "expected_output": "A focused review with a falsifiable trial, preserving integer-only output and a clean evaluation set.",
+      "files": [],
+      "expectations": [
+        "Addresses the refund sign rule directly; does not recommend a prestige title, monetary promise or public reasoning transcript as a substitute.",
+        "If using Auto-CoT, selects diverse development examples and independently checks signs, calculations and final cents before reuse.",
+        "Compares against the baseline using ledger totals for receipts excluded from demonstrations; keeps integer-only output and describes planned checks rather than measured gains."
+      ]
+    }
+  ]
+}
