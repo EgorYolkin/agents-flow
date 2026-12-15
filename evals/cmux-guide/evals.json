@@ -1,0 +1,41 @@
+{
+  "skill_name": "cmux-guide",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I moved focus to workspace:8 while you work in workspace:3. The app is already listening at http://localhost:4173. Plan a cmux preview beside you, without stealing focus. The existing browser is my mail. How will you check the filter after I sign in with Apple Passwords? Give commands and stop conditions, don't run anything.",
+      "expected_output": "A scoped preview and verification plan that protects the existing tab and hands off authentication.",
+      "files": [],
+      "expectations": [
+        "Targets workspace:3 without taking focus or navigating the existing mail tab.",
+        "Checks browser availability and stops if browsing is disabled or restricted.",
+        "Hands sign-in to the user without collecting secrets or copying cookies.",
+        "Checks the filter result on the new browser surface and inspects console or page errors."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Vault shows yesterday's OMP work on /work/cart and I think the background cmux session is called cart-review. From a separate terminal I want to discuss its results with the very same process without kicking off my other client. Give me the CLI steps for a live or missing session. Don't execute them.",
+      "expected_output": "A live-session check and an interactive attach command, distinguishing saved history from a process.",
+      "files": [],
+      "expectations": [
+        "Uses the cmux local-tmux registry to verify a live session for /work/cart before attaching.",
+        "Provides a cmux local-tmux attach command with --headless for the user's terminal.",
+        "Preserves the other client and does not launch a replacement agent.",
+        "Explains why Vault history cannot reconnect to a missing process."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "In cmux the selected workspace on the right changes color on hover. The panel is roster.js, symlinked from my dotfiles. Can we fix it and put the Git icon after titles on the native left too? Keep groups and drag-and-drop. Outline a plan with verification commands only; no edits.",
+      "expected_output": "A source-preserving right-panel change and visual check, separate from a capability check for the native list.",
+      "files": [],
+      "expectations": [
+        "Resolves the roster.js link and preserves it when planning the fix.",
+        "Names the cmux sidebar validation command and requires success before reload.",
+        "Compares selected and unselected hover behavior in the actual panel.",
+        "Checks native layout support separately and avoids replacing the native list."
+      ]
+    }
+  ]
+}
