@@ -5,17 +5,35 @@ description: Remove AI slop from UI and keep it out. Use when building, designin
 
 # Deslop UI
 
-Apply these rules to every UI you build or change. To clean up an existing screen, check it against each section, fix each violation, then delete more.
+Apply these rules to UI in the requested scope. To clean up an existing screen,
+check it against each section and address applicable violations within that
+scope. For review-only requests, report findings instead of making changes.
 
 If the project's own design rules conflict with these, follow the project.
+
+## Local adaptations (agents-flow)
+
+Based on [Grant Evans's original skill](https://github.com/gwevans/skills/blob/0215c2b578d84263fdcf993e3200d635beeb04e6/skills/deslop-ui/SKILL.md)
+under the [MIT license](LICENSE). The following scope and accessibility
+safeguards override conflicting recommendations in the original rules:
+
+- Work within the user's authorized scope. For reviews or plans, report findings
+  without editing. Do not expand a local change to sibling pages without
+  authorization; report other affected pages and propose a separate change.
+- Preserve accessibility and instructions needed to complete the task. Do not
+  remove required-field indicators, input formats, validation constraints, or
+  accessible descriptions merely to reduce visual noise. Keep necessary help
+  available before an error occurs and associated with its control.
 
 ## Text
 
 - Delete any text the user doesn't need in order to act. Don't over-explain, especially with sublabels.
 - Use words customers understand, with one term per concept on every surface. Don't leak codebase details or tech jargon into the UI unless the tech jargon is important to the product.
-- Put helpful but secondary explanations in tooltips, not directly on the page as sublabels or walls of text.
+- Put optional, secondary explanations in accessible tooltips when appropriate.
+  Keep essential instructions available without relying on pointer hover.
 - Show each fact once per page.
-- HTML inputs only need 1 label. Don't add a sublabel except when displaying an error.
+- Use one clear label per input. Remove redundant sublabels, but retain necessary
+  instructions and error messages in an accessible form.
 - Write plain, literal copy. No slogans, cute headings, or "X, not Y" phrasing.
 - Buttons name the exact action ("Create X", not "Submit").
 - No eyebrow labels, zero-padded numbering ("01", "02"), or all caps.
@@ -62,7 +80,8 @@ If the project's own design rules conflict with these, follow the project.
 
 ## Consistency
 
-- Reuse the existing component, and apply each change to all sibling pages.
+- Reuse the existing component where appropriate. Apply changes to sibling pages
+  only within the authorized scope; report out-of-scope inconsistencies.
 - Keep pages simple but not bland, with one strong visual anchor.
 - Show logos instead of words whenever possible for brands, dependencies, and integrations.
 - Use monospace only for literal machine text (code, commands, IDs). Dropdown and menu options use the body font.
